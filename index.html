@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anonymous Call | Premium Video Connect</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <div class="logo">Anonymous <span>Call</span></div>
+            <div class="status-badge" id="statusBadge">Ready to Connect</div>
+        </header>
+
+        <div id="setupOverlay" class="setup-overlay">
+            <div class="setup-card">
+                <h2>Join a Secure Room</h2>
+                <p>Enter a Room ID or generate a random one to start an encrypted call.</p>
+                <div class="input-group">
+                    <input type="text" id="roomIdInput" placeholder="Enter Room ID..." maxlength="15">
+                    <button id="genRoomBtn" class="secondary-btn">Generate</button>
+                </div>
+                <div class="button-group">
+                    <button id="createBtn" class="join-btn">Create Room</button>
+                    <button id="joinBtn" class="secondary-btn-large">Join Existing</button>
+                </div>
+            </div>
+        </div>
+
+        <main class="video-grid hidden">
+            <div class="video-wrapper" id="localWrapper">
+                <video id="localVideo" autoplay playsinline muted></video>
+                <div class="video-label">You</div>
+                <div class="video-controls">
+                    <button id="toggleMic" class="control-btn" title="Toggle Microphone">
+                        <svg viewBox="0 0 24 24"><path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3z"/><path d="M17 11c0 2.76-2.24 5-5 5s-5-2.24-5-5H5c0 3.53 2.61 6.43 6 6.92V21h2v-3.08c3.39-.49 6-3.39 6-6.92h-2z"/></svg>
+                    </button>
+                    <button id="toggleCam" class="control-btn" title="Toggle Camera">
+                        <svg viewBox="0 0 24 24"><path d="M17 10.5V7c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1v10c0 .55.45 1 1 1h12c.55 0 1-.45 1-1v-3.5l4 4v-11l-4 4z"/></svg>
+                    </button>
+                </div>
+            </div>
+
+            <div class="video-wrapper" id="remoteWrapper">
+                <img id="remoteImage" class="remote-view"></img>
+                <div class="video-label" id="remoteLabel">Waiting for Peer...</div>
+                <div class="placeholder-overlay" id="placeholder">
+                    <div class="spinner"></div>
+                    <p>Searching for a partner...</p>
+                </div>
+            </div>
+        </main>
+
+        <canvas id="captureCanvas" style="display: none;" width="320" height="240"></canvas>
+
+        <footer>
+            <button id="leaveBtn" class="leave-btn hidden">Leave Call</button>
+        </footer>
+    </div>
+
+    <script type="module" src="app.js"></script>
+</body>
+</html>
